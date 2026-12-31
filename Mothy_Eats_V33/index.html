@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#283d2f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Mothy Eats</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="brand"><img class="logo" src="icon-512.png" alt="Mothy Eats logo"><div><h1>Mothy Eats</h1><small>Plan it. Shop it. Eat well.</small></div></div><button id="installBtn" class="quiet hidden">Install</button></header>
+<nav class="tabs"><button class="tab active" data-tab="planner">Meal plan</button><button class="tab" data-tab="recipes">Recipes</button><button class="tab" data-tab="groceries">Grocery list</button><button class="tab" data-tab="settings">Settings</button></nav>
+<main>
+<section id="planner" class="view active">
+<div class="hero"><p class="eyebrow">YOUR WEEK, SORTED</p><h2>What sounds good this week?</h2><p>Build a dinner plan around your budget, food preferences, and the time you have.</p></div>
+<div class="panel"><div class="formgrid">
+<label>Meal planner <select id="plannerMode"><option value="ai" selected>AI (Gemini)</option><option value="local">Local cookbook</option></select></label>
+<label>People <input id="people" type="number" min="1" max="12" value="2"></label>
+<label>Dinners <select id="nights"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+<label>Weekly budget ($) <input id="budget" type="number" min="20" max="1000" value="100"></label>
+<label>Shopping at <select id="store"><option>Any store</option>
+<option>Jewel-Osco</option><option>Mariano’s</option><option>Trader Joe’s</option><option>Costco</option><option>Aldi</option><option>Target</option><option>Walmart</option><option>Costco</option><option>Kroger</option><option>Whole Foods</option></select></label>
+<label>Eating style <select id="diet"><option>Balanced</option><option>Vegetarian</option><option>Keto</option><option>High protein</option><option>Pescatarian</option><option>Vegan</option></select></label>
+<label>Cooking mood <select id="style"><option>Any</option><option>Quick (under 30 min)</option><option>Air fryer</option><option>Slow cooker</option><option>Comfort food</option></select></label>
+<label class="wide">Foods to avoid <input id="avoid" placeholder="e.g. mushrooms, pork, spicy food"></label>
+<label class="wide">Use up / prefer <input id="prefer" placeholder="e.g. chicken thighs, spinach, pantry rice"></label>
+<label class="wide">Extra notes <textarea id="notes" rows="2" placeholder="Anything else to keep in mind?"></textarea></label>
+</div><div class="actions"><button class="primary" id="makePlan">Create meal plan</button><button id="shuffle" class="secondary">Try another plan</button></div><p class="hint">Choose AI (Gemini) to generate a plan, or Local to plan from your saved cookbook. AI availability is checked automatically; if AI fails, the local planner will be used.</p></div>
+<div id="planSummary" class="summary hidden"></div><div id="planCards" class="cards"></div>
+</section>
+<section id="recipes" class="view">
+<div class="sectionhead"><div><p class="eyebrow">YOUR COOKBOOK</p><h2>Recipes</h2></div><div class="actions"><button class="secondary" id="importRecipe">⇧ Import recipe</button><button class="primary" id="addRecipe">＋ Add recipe</button></div></div>
+<div class="searchrow"><input id="recipeSearch" placeholder="Search recipes or ingredients"><select id="recipeFilter"><option>All</option><option>Quick</option><option>Vegetarian</option><option>Air fryer</option></select></div>
+<div id="recipeCards" class="cards"></div>
+</section>
+<section id="groceries" class="view">
+<div class="sectionhead"><div><p class="eyebrow">READY FOR THE STORE</p><h2>Grocery list</h2></div><button id="clearChecked" class="secondary">Clear checked</button></div>
+<div class="actions"><button id="shareList" class="primary">Share / copy list</button><button id="sortAisles" class="secondary">Sort by aisle</button></div><div id="groceryItems"></div><div id="groceryFooter" class="hint"></div>
+</section>
+<section id="settings" class="view">
+<div class="hero"><p class="eyebrow">PERSONALIZE MOTHY EATS</p><h2>Settings & connections</h2></div>
+<div class="panel"><h3>AI meal planner connection</h3><p>To enable custom AI meal plans, recipe ideas, substitutions, and smarter ingredient consolidation, Version 9 uses a Cloudflare Pages backend with Google's Gemini AI. Add your Gemini API key as a Cloudflare secret; never paste it into the app.</p>
+
+<label>AI backend URL <input id="apiUrl" value="/api/meal-plan" placeholder="/api/meal-plan"></label>
+<p class="hint">For Cloudflare Pages, use /api/meal-plan. Your Gemini secret stays in Cloudflare settings, never in this app.</p>
+<div class="actions"><button id="saveSettings" class="primary">Save connection</button><button id="testAI" class="secondary">Test connection</button></div><p id="connectionStatus" class="hint">Not connected. Local meal planner is ready.</p>
+<h3>Kitchen tools & appliances</h3>
+<p>Select what you have available or would like recipes to use. The AI meal planner will receive this list and prioritize matching recipes.</p>
+<div class="tool-grid">
+<label><input type="checkbox" class="kitchen-tool" value="Slow cooker"> Slow cooker / Crock-Pot</label>
+<label><input type="checkbox" class="kitchen-tool" value="Rice cooker"> Rice cooker</label>
+<label><input type="checkbox" class="kitchen-tool" value="Air fryer"> Air fryer</label>
+<label><input type="checkbox" class="kitchen-tool" value="Instant Pot / pressure cooker"> Instant Pot / pressure cooker</label>
+<label><input type="checkbox" class="kitchen-tool" value="Oven"> Oven</label>
+<label><input type="checkbox" class="kitchen-tool" value="Stovetop"> Stovetop</label>
+<label><input type="checkbox" class="kitchen-tool" value="Microwave"> Microwave</label>
+<label><input type="checkbox" class="kitchen-tool" value="Blender"> Blender</label>
+<label><input type="checkbox" class="kitchen-tool" value="Food processor"> Food processor</label>
+<label><input type="checkbox" class="kitchen-tool" value="Toaster oven"> Toaster oven</label>
+<label><input type="checkbox" class="kitchen-tool" value="Grill"> Grill</label>
+<label><input type="checkbox" class="kitchen-tool" value="Dutch oven"> Dutch oven</label>
+</div><button id="saveKitchenTools" class="secondary">Save kitchen tools</button><p id="kitchenToolsStatus" class="hint">No kitchen tools saved yet.</p>
+<h3>App update & cache</h3>
+<p>Check for the latest Mothy Eats version and refresh the app files if an update is available. Your saved recipes, meal plan, and grocery list stay on this device.</p>
+<div class="actions"><button id="updateApp" class="primary">Update app / clear cache</button></div>
+<p id="updateStatus" class="hint">Tap to refresh app files from the latest deployment.</p>
+<h3>Data & backup</h3><p>Recipes and grocery lists stay on this device unless you connect a backend.</p><div class="actions"><button id="exportData" class="secondary">Export backup</button><label class="filebutton">Import backup<input type="file" id="importData" accept="application/json"></label><button id="resetData" class="danger">Reset app data</button></div>
+</div><div class="panel"><h3>Grocery pricing</h3><p>Meal cost estimates are generated for your planned meals.</p>
+<div class="panel"><h3>How it works</h3><p><b>Local mode:</b> chooses recipes from the included starter collection, filters your preferences, and estimates prices.</p><p><b>AI mode:</b> Gemini generates new recipe cards for your meal plan. They stay in the plan and are not shown in the cookbook until you press <b>Add to cookbook</b> on a recipe card or recipe detail. Gemini API has a limited free tier; quotas and eligibility depend on Google's current terms. It does not include live store inventory or real-time prices.</p></div>
+</section>
+<dialog id="recipeDialog"><form id="recipeForm" method="dialog"><div class="dialoghead"><h2 id="dialogTitle">Add a recipe</h2><button type="button" class="close" id="closeDialog">×</button></div><input type="hidden" id="editId">
+<label>Recipe name <input id="rName" required></label><label>Description <input id="rDesc"></label>
+<div class="formgrid"><label>Prep time (min) <input id="rTime" type="number" value="30"></label><label>Category <select id="rCategory"><option>Balanced</option><option>Vegetarian</option><option>Vegan</option><option>Keto</option><option>High protein</option><option>Pescatarian</option></select></label><label>Cooking method <select id="rMethod"><option>Any</option><option>Quick</option><option>Air fryer</option><option>Slow cooker</option><option>Comfort food</option></select></label><label>Estimated cost per person ($) <input id="rCost" type="number" step=".25" value="5"></label></div>
+<label>Ingredients (one per line; use amount — ingredient — aisle)<textarea id="rIngredients" rows="6" required placeholder="1 lb — chicken — Meat&#10;2 cups — rice — Pantry&#10;1 — bell pepper — Produce"></textarea></label><label>Recipe photo <input id="rPhoto" type="file" accept="image/*" capture="environment"></label><div id="recipePhotoPreview" class="recipe-photo-preview"></div><label>Instructions (one step per line)<textarea id="rSteps" rows="5"></textarea></label><div class="actions"><button class="primary" type="submit">Save recipe</button><button class="secondary" type="button" id="cancelRecipe">Cancel</button></div></form></dialog>
+<dialog id="importDialog"><form id="importForm" method="dialog"><div class="dialoghead"><h2>Import a recipe</h2><button type="button" class="close" id="closeImport">×</button></div><p class="hint">Paste a recipe webpage link, or upload a photo / screenshot of a recipe. AI will extract the details for you to review and save.</p><label>Recipe webpage URL <input id="importUrl" type="text" inputmode="url" autocomplete="url" placeholder="Paste recipe webpage link"></label><label>Recipe photo or screenshot <input id="importPhoto" type="file" accept="image/*" capture="environment"></label><p class="hint">Requires your Mothy Eats Gemini backend to be connected in Settings.</p><div class="actions"><button class="primary" id="runImport" type="submit">Extract recipe</button><button class="secondary" type="button" id="cancelImport">Cancel</button></div></form></dialog>
+<dialog id="recipeDetail"><div class="dialoghead"><h2 id="detailTitle"></h2><button class="close" id="closeDetail">×</button></div><div id="detailBody"></div><div class="actions"><button class="primary" id="detailAdd">Add ingredients to list</button><button class="secondary" id="detailEdit">Edit</button><button class="secondary" id="detailPlan">Add to meal plan</button><button class="danger" id="detailDelete">Delete recipe</button></div></dialog>
+<div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
